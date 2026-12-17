@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro'
-import { getStaticProxy } from '../lib/env'
 import { getChannelInfo } from '../lib/telegram'
 
 const MANIFEST_THEME_COLOR = '#ffffff'
@@ -43,34 +42,11 @@ export const FALLBACK_ICONS = [
   },
 ]
 
-function getAvatarIconUrl(avatar: string | undefined, staticProxy: string): string | null {
-  if (!avatar?.startsWith('http')) {
-    return null
-  }
-
-  return `${staticProxy}${avatar}`
-}
-
-export function buildSiteManifest(siteName: string, avatarIcon?: string | null) {
-  const icons = avatarIcon
-    ? [
-        {
-          src: avatarIcon,
-          sizes: '192x192',
-          purpose: 'any maskable',
-        },
-        {
-          src: avatarIcon,
-          sizes: '512x512',
-          purpose: 'any maskable',
-        },
-      ]
-    : FALLBACK_ICONS
-
+export function buildSiteManifest(siteName: string) {
   return {
     name: siteName,
     short_name: siteName,
-    icons,
+    icons: FALLBACK_ICONS,
     id: '/',
     start_url: '/',
     scope: '/',
@@ -83,8 +59,7 @@ export function buildSiteManifest(siteName: string, avatarIcon?: string | null) 
 export const GET: APIRoute = async () => {
   const channel = await getChannelInfo()
   const siteName = channel.title || FALLBACK_MANIFEST_NAME
-  const avatarIcon = getAvatarIconUrl(channel.avatar, getStaticProxy(import.meta.env))
-  const manifest = buildSiteManifest(siteName, avatarIcon)
+  const manifest = buildSiteManifest(siteName)
 
   return new Response(JSON.stringify(manifest, null, 2), {
     headers: {

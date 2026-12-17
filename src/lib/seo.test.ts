@@ -11,7 +11,7 @@ describe('page SEO', () => {
     expect(result.canonical).toBe('https://preview.example/blog/posts/1')
   })
 
-  it('uses the same-origin static proxy for channel avatar favicons instead of wsrv.nl', () => {
+  it('uses the local favicon so the page and PWA manifest share the same icon', () => {
     const result = getPageSeo({
       channel: {
         title: 'Channel',
@@ -25,8 +25,7 @@ describe('page SEO', () => {
     })
 
     const iconLink = result.seoParams.extend.link.find(link => link.rel === 'icon')
-    expect(iconLink?.href).toBe('https://preview.example/static/https://cdn-telegram.org/avatar.jpg')
-    expect(iconLink?.href).not.toContain('wsrv.nl')
+    expect(iconLink?.href).toBe('https://preview.example/favicon.ico')
   })
 
   it('links the generated PNG apple touch icon', () => {
@@ -46,7 +45,7 @@ describe('page SEO', () => {
     expect(appleTouchIcon?.href).toBe('https://preview.example/apple-touch-icon-180x180.png')
   })
 
-  it('links the SVG favicon when the channel has no avatar', () => {
+  it('uses the same local favicon when the channel has no avatar', () => {
     const result = getPageSeo({
       channel: {
         title: 'Channel',
@@ -60,7 +59,7 @@ describe('page SEO', () => {
     })
 
     const iconLink = result.seoParams.extend.link.find(link => link.rel === 'icon')
-    expect(iconLink?.href).toBe('https://preview.example/favicon.svg')
+    expect(iconLink?.href).toBe('https://preview.example/favicon.ico')
   })
 })
 

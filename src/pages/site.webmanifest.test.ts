@@ -20,27 +20,14 @@ describe('site manifest', () => {
     )
   })
 
-  it('uses the same channel avatar as the webpage favicon when available', () => {
-    const manifest = buildSiteManifest('BroadcastChannel', '/static/https://cdn-telegram.org/avatar.jpg')
-
-    expect(manifest.icons).toEqual([
-      expect.objectContaining({
-        src: '/static/https://cdn-telegram.org/avatar.jpg',
-        sizes: '192x192',
-        purpose: 'any maskable',
-      }),
-      expect.objectContaining({
-        src: '/static/https://cdn-telegram.org/avatar.jpg',
-        sizes: '512x512',
-        purpose: 'any maskable',
-      }),
-    ])
-  })
-
-  it('does not retain the old standalone code-brackets SVG as a manifest icon', () => {
+  it('keeps local installable icons and does not rely on a remote avatar', () => {
     expect(FALLBACK_ICONS.some(icon => icon.src === '/favicon.svg')).toBe(false)
+    expect(FALLBACK_ICONS.every(icon => icon.src.startsWith('/'))).toBe(true)
     expect(FALLBACK_ICONS).toEqual(
       expect.arrayContaining([
+        expect.objectContaining({ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }),
+        expect.objectContaining({ src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' }),
+        expect.objectContaining({ src: '/maskable-icon-512x512.png', sizes: '512x512', purpose: 'maskable' }),
         expect.objectContaining({ src: '/apple-touch-icon-180x180.png' }),
         expect.objectContaining({ src: '/favicon.ico' }),
       ]),

@@ -1,5 +1,5 @@
 import type { ChannelInfo, SeoMeta } from '../types'
-import { getBooleanEnv, getStaticProxy } from './env'
+import { getBooleanEnv } from './env'
 
 const TRAILING_SLASH_REGEX = /\/$/
 const URL_PROTOCOL_REGEX = /^https?:\/\//
@@ -43,14 +43,11 @@ export function getPageSeo(options: {
   const pageTitle = seo?.title?.trim()
   const siteTitle = channel?.title ?? ''
   const seoDescription = seo?.text ?? channel?.description
-  const staticProxy = getStaticProxy(import.meta.env)
   const shareImage = channel?.avatar
     ? `https://wsrv.nl/?w=1200&h=630&fit=cover&url=ssl:${channel.avatar.replace(URL_PROTOCOL_REGEX, '')}`
     : new URL('favicon.ico', absoluteSiteUrl).toString()
-  // Use the same-origin static proxy for favicons so visitor browsers do not ping a third-party image service on every page load.
-  const favicon = channel?.avatar?.startsWith('http')
-    ? new URL(`${staticProxy}${channel.avatar}`, absoluteSiteUrl).toString()
-    : new URL('favicon.svg', absoluteSiteUrl).toString()
+  // Keep the page favicon local so it matches the PWA manifest icons and stays installable.
+  const favicon = new URL('favicon.ico', absoluteSiteUrl).toString()
   const isArticle = ARTICLE_PATH_REGEX.test(pathname)
 
   return {
