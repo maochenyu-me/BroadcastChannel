@@ -24,7 +24,7 @@
     "@astrojs/node": "^11.0.2",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/vercel": "^11.0.3",
-    "@edgeone/astro": "^1.1.4",
+    "@edgeone/astro": "^1.2.0",
     "@iconify-json/ri": "^1.2.10",
     "@tailwindcss/vite": "^4.3.2",
     "@types/prismjs": "^1.26.6",
