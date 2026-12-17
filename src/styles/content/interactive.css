@@ -127,8 +127,8 @@
       overflow: hidden;
       overscroll-behavior: contain;
       color-scheme: dark;
-      background: rgb(0 0 0 / 80%);
-      color: #fff;
+      background: var(--color-overlay, rgb(0 0 0 / 80%));
+      color: var(--color-on-overlay);
       backdrop-filter: blur(20px);
       opacity: 0;
       transition-property: opacity, display, overlay;
@@ -185,14 +185,16 @@
     }
 
     .modal__close {
-      @apply absolute z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-0 bg-[rgba(0,0,0,0.72)] text-2xl leading-none text-white shadow-soft;
+      @apply absolute z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border-0 text-2xl leading-none shadow-soft;
+      background: var(--color-overlay-control);
+      color: var(--color-on-overlay);
       top: max(16px, env(safe-area-inset-top, 0px));
       right: max(16px, env(safe-area-inset-right, 0px));
       transition: background-color 150ms ease;
     }
 
     .modal__close:hover {
-      @apply bg-[rgba(0,0,0,0.86)];
+      background: var(--color-overlay-control-hover);
     }
 
     .modal__close:active {
@@ -202,7 +204,7 @@
     }
 
     .modal__close:focus-visible {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--color-on-overlay);
       outline-offset: 2px;
     }
 
@@ -221,12 +223,15 @@
     }
 
     .modal__radio:focus-visible ~ .modal__surface .modal-img {
-      outline: 2px solid #fff;
+      outline: 2px solid var(--color-on-overlay);
       outline-offset: 4px;
     }
 
     .modal__nav {
-      @apply absolute z-20 inline-flex size-11 cursor-pointer select-none items-center justify-center rounded-full border border-white/25 bg-[rgba(0,0,0,0.72)] text-3xl leading-none text-white shadow-soft;
+      @apply absolute z-20 inline-flex size-11 cursor-pointer select-none items-center justify-center rounded-full border text-3xl leading-none shadow-soft;
+      border-color: var(--color-on-overlay-line);
+      background: var(--color-overlay-control);
+      color: var(--color-on-overlay);
       top: 50%;
       translate: 0 -50%;
       touch-action: manipulation;
@@ -242,7 +247,7 @@
     }
 
     .modal__nav:hover {
-      @apply bg-[rgba(0,0,0,0.88)];
+      background: var(--color-overlay-strong);
     }
 
     .modal__nav:active {
@@ -252,7 +257,10 @@
     }
 
     .modal__counter {
-      @apply pointer-events-none absolute z-20 rounded-full border border-white/20 bg-[rgba(0,0,0,0.72)] px-3 py-1 text-xs font-medium text-white shadow-soft;
+      @apply pointer-events-none absolute z-20 rounded-full border px-3 py-1 text-xs font-medium shadow-soft;
+      border-color: var(--color-on-overlay-line-strong);
+      background: var(--color-overlay-control);
+      color: var(--color-on-overlay);
       bottom: max(16px, env(safe-area-inset-bottom, 0px));
       left: 50%;
       translate: -50% 0;

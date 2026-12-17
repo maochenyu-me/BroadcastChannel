@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components'
 import ChannelAvatar from './ChannelAvatar.astro'
+import ThemeToggle from './ThemeToggle.astro'
 import { getBooleanEnv, getEnv } from '../lib/env'
 import { sanitizeContentHtml } from '../lib/sanitize'
 import { buildSocialLinks } from '../lib/social'
@@ -40,6 +41,7 @@ const socialLinks = buildSocialLinks({
     <h1>{channel?.title}</h1>
   </a>
   <div class="social-links" role="group" aria-label="Channel links">
+    <ThemeToggle />
     {
       socialLinks.map((item) => (
         <a href={item.href} target="_blank" rel={item.rel} type={item.type} aria-label={item.label}>

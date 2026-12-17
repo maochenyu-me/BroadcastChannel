@@ -99,6 +99,7 @@
     }
 
     .social-links a,
+    .theme-toggle,
     .site-navigation > ul a,
     .mobile-search summary,
     .search-submit,
@@ -109,6 +110,7 @@
     }
 
     .social-links a::after,
+    .theme-toggle::after,
     .site-navigation > ul a::after,
     .mobile-search summary::after,
     .search-submit::after,
@@ -149,6 +151,10 @@
     .mobile-search form:has(.search-input:focus-visible) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
+    }
+
+    .theme-toggle {
+      color: ButtonText;
     }
 
     .desktop-search,

@@ -2,7 +2,7 @@
 
 BroadcastChannel always loads its complete **Base** theme. A theme selection is either Base alone or Base plus one CSS override loaded through `HEADER_INJECT`. Overrides change presentation only: BroadcastChannel still owns the routes, complete Telegram feed, reactions, comments, media, search, RSS, and other product behavior.
 
-There is no `THEME` environment variable, theme registry, browser-side theme switcher, or automatic Bear CSS download. Load only one override at a time; combining overrides produces conflicting cascade rules.
+There is no `THEME` environment variable, theme registry, or automatic Bear CSS download. The header provides a three-state mode toggle (`system` → `light` → `dark`) for Base and Aria; fixed-light and fixed-dark overrides keep their own `color-scheme` contract. Load only one override at a time; combining overrides produces conflicting cascade rules.
 
 ## Built-in themes
 
@@ -10,9 +10,9 @@ Use one of these exact `.env` configurations:
 
 | Theme            | Light and dark behavior             | `HEADER_INJECT`                                                               |
 | ---------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
-| Base             | Follows the system preference       | Leave unset or use `HEADER_INJECT=`                                           |
+| Base             | System, light, or dark (toggle)     | Leave unset or use `HEADER_INJECT=`                                           |
 | Sepia            | Fixed light, warm-paper palette     | `HEADER_INJECT='<link rel="stylesheet" href="/themes/sepia.css">'`            |
-| Aria             | Follows the system preference       | `HEADER_INJECT='<link rel="stylesheet" href="/themes/aria.css">'`             |
+| Aria             | System, light, or dark (toggle)     | `HEADER_INJECT='<link rel="stylesheet" href="/themes/aria.css">'`             |
 | Terminal Amber   | Fixed dark, amber accent            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-amber.css">'`   |
 | Terminal Green   | Fixed dark, green accent            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-green.css">'`   |
 | Terminal Cyan    | Fixed dark, cyan accent             | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-cyan.css">'`    |
@@ -22,7 +22,7 @@ Use one of these exact `.env` configurations:
 | ZAE              | Fixed light, compact document sheet | `HEADER_INJECT='<link rel="stylesheet" href="/themes/zae.css">'`              |
 | Polar            | Fixed light, minimal 760px column   | `HEADER_INJECT='<link rel="stylesheet" href="/themes/polar.css">'`            |
 
-Aria uses a neutral, system-sans presentation with light and dark palettes, a dashed square-line grid wash, and larger media radii. Sepia uses a fixed light palette and system-sans typography. All four Terminal variants use the same square, fixed-dark, Fira Code–first monospace design (loaded from Google Fonts when available); only their background, surface, accent, muted, border, and visited-link palettes differ.
+Aria uses a neutral, system-sans presentation with a warm-paper light palette, near-black dark palette, a dashed square-line grid wash, and larger media radii. Its light, dark, and system modes are selectable from the header toggle. Sepia uses a fixed light palette and system-sans typography. All four Terminal variants use the same square, fixed-dark, Fira Code–first monospace design (loaded from Google Fonts when available); only their background, surface, accent, muted, border, and visited-link palettes differ.
 
 HN News is a compact, utilitarian full-post feed with a warm light canvas, orange accent, dense metadata, a story-title hierarchy above each available post title, and a readable 640px post column; it does not collapse posts into summaries. TG Channel uses a cool page backdrop and one centered message column with the real channel avatar repeated for each entry, its channel title, and message time; it has no right-side profile card. ZAE uses a light, compact document sheet with a reduced identity header, technical toolbar, restrained rules, and a monospace body with system sans-serif fallbacks for Chinese. These three themes deliberately fix `color-scheme: light`; they do not switch with the system preference.
 

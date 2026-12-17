@@ -31,7 +31,9 @@
       }
 
       .link_preview_site_name {
-        @apply absolute block rounded-panel bg-[rgba(0,0,0,0.72)] px-2 py-0.5 text-sm leading-normal text-white truncate;
+        @apply absolute block rounded-panel px-2 py-0.5 text-sm leading-normal truncate;
+        background: var(--color-image-badge-bg);
+        color: var(--color-image-badge-text);
         /* Fixed offset avoids CSS max() breaking when a theme sets unitless `--box-margin: 0`. */
         bottom: 0.625rem;
         left: 0.625rem;

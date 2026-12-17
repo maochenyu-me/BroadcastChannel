@@ -45,6 +45,23 @@ describe('page SEO', () => {
     const appleTouchIcon = result.seoParams.extend.link.find(link => link.rel === 'apple-touch-icon')
     expect(appleTouchIcon?.href).toBe('https://preview.example/apple-touch-icon-180x180.png')
   })
+
+  it('links the SVG favicon when the channel has no avatar', () => {
+    const result = getPageSeo({
+      channel: {
+        title: 'Channel',
+        description: '',
+        descriptionHTML: null,
+        avatar: undefined,
+        posts: [],
+      },
+      siteUrl: '/',
+      url: new URL('https://preview.example/'),
+    })
+
+    const iconLink = result.seoParams.extend.link.find(link => link.rel === 'icon')
+    expect(iconLink?.href).toBe('https://preview.example/favicon.svg')
+  })
 })
 
 describe('sitemap URL helpers', () => {

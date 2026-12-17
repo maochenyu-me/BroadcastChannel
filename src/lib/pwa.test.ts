@@ -6,6 +6,7 @@ const baseLayout = readFileSync(new URL('../layouts/BaseLayout.astro', import.me
 const updatePrompt = readFileSync(new URL('../components/PwaUpdate.astro', import.meta.url), 'utf8')
 const offlinePage = readFileSync(new URL('../pages/offline.astro', import.meta.url), 'utf8')
 const pwaStyles = readFileSync(new URL('../styles/app/pwa.css', import.meta.url), 'utf8')
+const pwaAssetsConfig = readFileSync(new URL('../../pwa-assets.config.ts', import.meta.url), 'utf8')
 
 describe('pWA setup', () => {
   it('uses the @vite-pwa/astro integration with prompt updates and a custom manifest', () => {
@@ -39,5 +40,9 @@ describe('pWA setup', () => {
     expect(updatePrompt).toContain('pwa-update')
     expect(pwaStyles).toContain('.pwa-update')
     expect(pwaStyles).toContain('@media print')
+  })
+
+  it('generates PWA assets from the channel avatar source', () => {
+    expect(pwaAssetsConfig).toContain('images: [\'public/icon-source.png\']')
   })
 })

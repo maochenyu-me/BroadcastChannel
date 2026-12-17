@@ -37,38 +37,68 @@ const hasTags = post.tags.length > 0
 const commentsScript =
   commentsEnabled && isDetail
     ? `<script>
-  const container = document.currentScript?.closest('.post-comments')
-  if (container) {
-    const schemeTokens = getComputedStyle(document.documentElement).colorScheme.split(/\\s+/)
-    const hasLight = schemeTokens.includes('light')
-    const hasDark = schemeTokens.includes('dark')
-    const isDark = (hasDark && !hasLight)
-      || (hasDark && hasLight && window.matchMedia('(prefers-color-scheme: dark)').matches)
-      || (!hasDark && !hasLight && window.matchMedia('(prefers-color-scheme: dark)').matches)
-    const widget = document.createElement('script')
-    widget.async = true
-    widget.referrerPolicy = 'strict-origin-when-cross-origin'
-    widget.src = 'https://telegram.org/js/telegram-widget.js'
-    widget.dataset.telegramDiscussion = ${JSON.stringify(`${channelName}/${post.id}`)}
-    widget.dataset.commentsLimit = '50'
-    widget.dataset.colorful = '1'
-    widget.dataset.color = '454545'
-    if (isDark) {
-      widget.dataset.dark = '1'
-      widget.dataset.darkColor = '8CC2DD'
+  ;(() => {
+    const container = document.currentScript?.closest('.post-comments')
+    if (!container) return
+
+    const root = document.documentElement
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    const discussion = ${JSON.stringify(`${channelName}/${post.id}`)}
+
+    const readToken = (name, fallback) => {
+      const value = getComputedStyle(root).getPropertyValue(name).trim()
+      return value || fallback
     }
-    const titleFrame = () => {
-      const frame = container.querySelector('iframe')
-      if (!frame) return false
-      frame.title = 'Telegram comments'
-      return true
+
+    const isDarkTheme = () => {
+      const forced = root.dataset.theme
+      if (forced === 'dark') return true
+      if (forced === 'light') return false
+      return media.matches
     }
-    const observer = new MutationObserver(() => {
-      if (titleFrame()) observer.disconnect()
+
+    const createWidget = () => {
+      container.querySelectorAll('iframe, script[data-telegram-discussion]').forEach(node => node.remove())
+
+      const dark = isDarkTheme()
+      const accent = dark
+        ? readToken('--color-comment-accent-dark', '#8cc2dd')
+        : readToken('--color-comment-accent-light', '#2b5d6c')
+      const widget = document.createElement('script')
+      widget.async = true
+      widget.referrerPolicy = 'strict-origin-when-cross-origin'
+      widget.src = 'https://telegram.org/js/telegram-widget.js'
+      widget.dataset.telegramDiscussion = discussion
+      widget.dataset.commentsLimit = '50'
+      widget.dataset.colorful = '1'
+      widget.dataset.color = accent.replace('#', '')
+      if (dark) {
+        widget.dataset.dark = '1'
+        widget.dataset.darkColor = accent.replace('#', '')
+      }
+
+      const titleFrame = () => {
+        const frame = container.querySelector('iframe')
+        if (!frame) return false
+        frame.title = 'Telegram comments'
+        return true
+      }
+      const observer = new MutationObserver(() => {
+        if (titleFrame()) observer.disconnect()
+      })
+      observer.observe(container, { childList: true, subtree: true })
+      container.appendChild(widget)
+    }
+
+    createWidget()
+    const onThemeChange = () => createWidget()
+    window.addEventListener('themechange', onThemeChange)
+    media.addEventListener('change', onThemeChange)
+    window.addEventListener('beforeunload', () => {
+      window.removeEventListener('themechange', onThemeChange)
+      media.removeEventListener('change', onThemeChange)
     })
-    observer.observe(container, { childList: true, subtree: true })
-    container.appendChild(widget)
-  }
+  })()
 </script>`
     : ''
 ---

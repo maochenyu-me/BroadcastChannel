@@ -110,6 +110,63 @@
     height: 1em;
   }
 
+  .theme-toggle {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: transparent;
+    color: var(--text-color);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--code-background-color);
+    color: var(--link-color);
+  }
+
+  .theme-toggle:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.95;
+    }
+  }
+
+  .theme-toggle svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .theme-toggle__icon {
+    display: none;
+    line-height: 0;
+  }
+
+  .theme-toggle__icon--system {
+    display: inline-flex;
+  }
+
+  html[data-theme='light'] .theme-toggle__icon--system {
+    display: none;
+  }
+
+  html[data-theme='light'] .theme-toggle__icon--light {
+    display: inline-flex;
+  }
+
+  html[data-theme='dark'] .theme-toggle__icon--system {
+    display: none;
+  }
+
+  html[data-theme='dark'] .theme-toggle__icon--dark {
+    display: inline-flex;
+  }
+
   .channel-description {
     grid-column: 1 / -1;
     width: 100%;

@@ -33,11 +33,15 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    --color-comment-accent-light: #2b5d6c;
+    --color-comment-accent-dark: #8cc2dd;
+    --color-comment-accent: var(--color-comment-accent-light);
     --width: 800px;
     --body-padding-inline: 20px;
     --font-main: Verdana, sans-serif;
     --font-secondary: Verdana, sans-serif;
     --font-scale: 1em;
+    /* Bear contract light palette, selected when the theme follows the system. */
     --background-color: #fff;
     --heading-color: #222;
     --text-color: #444;
@@ -65,6 +69,15 @@
     --back-to-top-offset: max(1.25rem, env(safe-area-inset-right, 0px));
     --icon-hover-filter: grayscale(1) opacity(0.8);
     --icon-secondary-filter: grayscale(1) opacity(0.5);
+    --color-overlay: rgb(0 0 0 / 80%);
+    --color-overlay-strong: rgb(0 0 0 / 88%);
+    --color-overlay-control: rgb(0 0 0 / 72%);
+    --color-overlay-control-hover: rgb(0 0 0 / 86%);
+    --color-on-overlay: #fff;
+    --color-on-overlay-line: rgb(255 255 255 / 25%);
+    --color-on-overlay-line-strong: rgb(255 255 255 / 20%);
+    --color-image-badge-bg: var(--color-overlay-control);
+    --color-image-badge-text: var(--color-on-overlay);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -78,10 +91,91 @@
       --code-background-color: #000;
       --code-color: #ddd;
       --blockquote-color: #ccc;
+      --accent-color: var(--link-color);
+      --border-color: color-mix(in srgb, var(--text-color) 22%, transparent);
+      --control-border: color-mix(in srgb, var(--text-color) 60%, transparent);
+      --link-hover-color: color-mix(in oklab, var(--link-color) 72%, var(--heading-color));
+      --muted-color: color-mix(in srgb, var(--text-color) 74%, transparent);
+      --surface-color: var(--background-color);
+      --code-muted-color: color-mix(in oklab, var(--code-color) 72%, var(--code-background-color));
+      --code-accent-color: color-mix(in oklab, var(--link-color) 75%, var(--code-color));
+      --code-alt-accent-color: color-mix(in oklab, var(--visited-color) 65%, var(--code-color));
       --reaction-paid-color: #f3cc65;
       --reaction-paid-border-color: color-mix(in srgb, var(--reaction-paid-color) 52%, transparent);
       --reaction-paid-background-color: color-mix(in oklab, var(--reaction-paid-color) 14%, var(--background-color));
       --icon-secondary-filter: invert(1) opacity(0.6);
+      --color-image-badge-bg: rgb(0 0 0 / 72%);
+      --color-image-badge-text: #fff;
     }
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-comment-accent-light: #2b5d6c;
+    --color-comment-accent-dark: #8cc2dd;
+    --color-comment-accent: var(--color-comment-accent-light);
+    /* Warm paper tokens: #f5efe4 sheet, #241f18 warm ink, and AA-safe link/muted colors. */
+    --background-color: #f5efe4;
+    --heading-color: #241f18;
+    --text-color: #3f372d;
+    --link-color: #2b5d6c;
+    --visited-color: #6f5578;
+    --feed-meta-visited-color: #674d70;
+    --code-background-color: #ebe3d4;
+    --code-color: #2d261e;
+    --blockquote-color: #4a4034;
+    --accent-color: var(--link-color);
+    --border-color: color-mix(in srgb, var(--text-color) 24%, transparent);
+    --control-border: color-mix(in srgb, var(--text-color) 62%, transparent);
+    --link-hover-color: color-mix(in oklab, var(--link-color) 68%, var(--heading-color));
+    --muted-color: color-mix(in srgb, var(--text-color) 74%, transparent);
+    --surface-color: #fbf8f1;
+    --code-muted-color: color-mix(in oklab, var(--code-color) 68%, var(--code-background-color));
+    --code-accent-color: color-mix(in oklab, #2b5d6c 70%, var(--code-color));
+    --code-alt-accent-color: color-mix(in oklab, #6f5578 64%, var(--code-color));
+    --reaction-paid-color: #6a4c00;
+    --reaction-paid-border-color: color-mix(in srgb, var(--reaction-paid-color) 42%, transparent);
+    --reaction-paid-background-color: color-mix(in oklab, #d5a000 14%, var(--background-color));
+    --icon-secondary-filter: grayscale(1) opacity(0.5);
+    --color-image-badge-bg: var(--surface-color);
+    --color-image-badge-text: var(--heading-color);
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-comment-accent-light: #2b5d6c;
+    --color-comment-accent-dark: #8cc2dd;
+    --color-comment-accent: var(--color-comment-accent-dark);
+    --background-color: #01242e;
+    --heading-color: #eee;
+    --text-color: #ddd;
+    --link-color: #8cc2dd;
+    --visited-color: #8b6fcb;
+    --feed-meta-visited-color: #a78bdf;
+    --code-background-color: #000;
+    --code-color: #ddd;
+    --blockquote-color: #ccc;
+    --accent-color: var(--link-color);
+    --border-color: color-mix(in srgb, var(--text-color) 22%, transparent);
+    --control-border: color-mix(in srgb, var(--text-color) 60%, transparent);
+    --link-hover-color: color-mix(in oklab, var(--link-color) 72%, var(--heading-color));
+    --muted-color: color-mix(in srgb, var(--text-color) 74%, transparent);
+    --surface-color: var(--background-color);
+    --code-muted-color: color-mix(in oklab, var(--code-color) 72%, var(--code-background-color));
+    --code-accent-color: color-mix(in oklab, var(--link-color) 75%, var(--code-color));
+    --code-alt-accent-color: color-mix(in oklab, var(--visited-color) 65%, var(--code-color));
+    --reaction-paid-color: #f3cc65;
+    --reaction-paid-border-color: color-mix(in srgb, var(--reaction-paid-color) 52%, transparent);
+    --reaction-paid-background-color: color-mix(in oklab, var(--reaction-paid-color) 14%, var(--background-color));
+    --icon-secondary-filter: invert(1) opacity(0.6);
+    --color-image-badge-bg: var(--color-overlay-control);
+    --color-image-badge-text: #fff;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'],
+  :root:not([data-theme]) {
+    --color-comment-accent: var(--color-comment-accent-dark);
   }
 }

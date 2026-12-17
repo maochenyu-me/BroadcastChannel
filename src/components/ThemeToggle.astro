@@ -1,0 +1,20 @@
+---
+import { Icon } from 'astro-icon/components'
+import { getThemeLabel } from '../lib/theme'
+
+const mode = 'system'
+const label = getThemeLabel(mode)
+---
+
+<button
+  type="button"
+  class="theme-toggle"
+  data-theme-toggle
+  data-theme-mode={mode}
+  aria-label={`Theme: ${label}. Switch theme`}
+  title={`Theme: ${label}`}
+>
+  <span class="theme-toggle__icon theme-toggle__icon--light"><Icon name="ri:sun-line" aria-hidden="true" /></span>
+  <span class="theme-toggle__icon theme-toggle__icon--dark"><Icon name="ri:moon-line" aria-hidden="true" /></span>
+  <span class="theme-toggle__icon theme-toggle__icon--system"><Icon name="ri:computer-line" aria-hidden="true" /></span>
+</button>
