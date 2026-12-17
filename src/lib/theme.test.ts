@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { getNextThemeMode, getThemeIcon, getThemeLabel, isThemeMode, THEME_STORAGE_KEY } from './theme'
+import {
+  getNextThemeMode,
+  getThemeIcon,
+  getThemeLabel,
+  getThemeStylesheetHref,
+  isThemeMode,
+  THEME_STORAGE_KEY,
+} from './theme'
 
 describe('theme mode helpers', () => {
   it('cycles system, light, and dark in order', () => {
@@ -27,5 +34,16 @@ describe('theme mode helpers', () => {
     expect(isThemeMode('dark')).toBe(true)
     expect(isThemeMode('auto')).toBe(false)
     expect(isThemeMode(null)).toBe(false)
+  })
+
+  it('maps space-free built-in THEME values to stylesheet paths', () => {
+    expect(getThemeStylesheetHref('aria')).toBe('/themes/aria.css')
+    expect(getThemeStylesheetHref('terminal-green')).toBe('/themes/terminal-green.css')
+    expect(getThemeStylesheetHref('')).toBeUndefined()
+    expect(getThemeStylesheetHref(undefined)).toBeUndefined()
+  })
+
+  it('rejects unknown built-in THEME values', () => {
+    expect(() => getThemeStylesheetHref('custom')).toThrow('Unknown THEME: custom')
   })
 })

@@ -131,7 +131,8 @@ BLUESKY=bsky.app
 DISCORD=https://DISCORD.com
 PODCAST=https://PODCAST.com
 
-## 可信管理员原始 HTML 注入（页头 / 页脚）
+## 主题与可信管理员原始 HTML 注入
+THEME=
 HEADER_INJECT=
 FOOTER_INJECT=
 
@@ -164,23 +165,23 @@ TARGET_WHITELIST=a.com,b.com
 
 ## 🎨 主题
 
-始终加载完整 Base 主题。不配置 `HEADER_INJECT` 即使用 Base；也可以且只能加载 **一个** 内置覆盖主题：
+始终加载完整 Base 主题。`THEME` 与 `HEADER_INJECT` 最多设置一个。若部署平台不允许环境变量值包含空格，请使用 `THEME`：
 
-| 主题             | 路径                           |
-| ---------------- | ------------------------------ |
-| Sepia            | `/themes/sepia.css`            |
-| Aria             | `/themes/aria.css`             |
-| Terminal Amber   | `/themes/terminal-amber.css`   |
-| Terminal Green   | `/themes/terminal-green.css`   |
-| Terminal Cyan    | `/themes/terminal-cyan.css`    |
-| Terminal Magenta | `/themes/terminal-magenta.css` |
-| HN News          | `/themes/hn-news.css`          |
-| TG Channel       | `/themes/tg-channel.css`       |
-| ZAE              | `/themes/zae.css`              |
-| Polar            | `/themes/polar.css`            |
+| 主题             | `THEME`            | 路径                           |
+| ---------------- | ------------------ | ------------------------------ |
+| Sepia            | `sepia`            | `/themes/sepia.css`            |
+| Aria             | `aria`             | `/themes/aria.css`             |
+| Terminal Amber   | `terminal-amber`   | `/themes/terminal-amber.css`   |
+| Terminal Green   | `terminal-green`   | `/themes/terminal-green.css`   |
+| Terminal Cyan    | `terminal-cyan`    | `/themes/terminal-cyan.css`    |
+| Terminal Magenta | `terminal-magenta` | `/themes/terminal-magenta.css` |
+| HN News          | `hn-news`          | `/themes/hn-news.css`          |
+| TG Channel       | `tg-channel`       | `/themes/tg-channel.css`       |
+| ZAE              | `zae`              | `/themes/zae.css`              |
+| Polar            | `polar`            | `/themes/polar.css`            |
 
 ```env
-HEADER_INJECT='<link rel="stylesheet" href="/themes/polar.css">'
+THEME=polar
 ```
 
 HN News、TG Channel、ZAE 和 Polar 是固定浅色主题。不要直接加载 `/themes/terminal-base.css`；项目不存在 `/themes/terminal.css`。

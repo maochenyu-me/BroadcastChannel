@@ -2,25 +2,25 @@
 
 BroadcastChannel always loads its complete **Base** theme. A theme selection is either Base alone or Base plus one CSS override loaded through `HEADER_INJECT`. Overrides change presentation only: BroadcastChannel still owns the routes, complete Telegram feed, reactions, comments, media, search, RSS, and other product behavior.
 
-There is no `THEME` environment variable, theme registry, or automatic Bear CSS download. The header provides a three-state mode toggle (`system` → `light` → `dark`) for Base and Aria; fixed-light and fixed-dark overrides keep their own `color-scheme` contract. Load only one override at a time; combining overrides produces conflicting cascade rules.
+There is no automatic Bear CSS download or theme registry. `THEME` selects one built-in override by name; `HEADER_INJECT` remains available for custom raw HTML. Do not set both. The header provides a three-state mode toggle (`system` → `light` → `dark`) for Base and Aria; fixed-light and fixed-dark overrides keep their own `color-scheme` contract.
 
 ## Built-in themes
 
-Use one of these exact `.env` configurations:
+Use either the space-free `THEME` value or the equivalent `HEADER_INJECT` configuration:
 
-| Theme            | Light and dark behavior             | `HEADER_INJECT`                                                               |
-| ---------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
-| Base             | System, light, or dark (toggle)     | Leave unset or use `HEADER_INJECT=`                                           |
-| Sepia            | Fixed light, warm-paper palette     | `HEADER_INJECT='<link rel="stylesheet" href="/themes/sepia.css">'`            |
-| Aria             | System, light, or dark (toggle)     | `HEADER_INJECT='<link rel="stylesheet" href="/themes/aria.css">'`             |
-| Terminal Amber   | Fixed dark, amber accent            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-amber.css">'`   |
-| Terminal Green   | Fixed dark, green accent            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-green.css">'`   |
-| Terminal Cyan    | Fixed dark, cyan accent             | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-cyan.css">'`    |
-| Terminal Magenta | Fixed dark, magenta accent          | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-magenta.css">'` |
-| HN News          | Fixed light, full-post news feed    | `HEADER_INJECT='<link rel="stylesheet" href="/themes/hn-news.css">'`          |
-| TG Channel       | Fixed light, single-column messages | `HEADER_INJECT='<link rel="stylesheet" href="/themes/tg-channel.css">'`       |
-| ZAE              | Fixed light, compact document sheet | `HEADER_INJECT='<link rel="stylesheet" href="/themes/zae.css">'`              |
-| Polar            | Fixed light, minimal 760px column   | `HEADER_INJECT='<link rel="stylesheet" href="/themes/polar.css">'`            |
+| Theme            | Light and dark behavior             | `THEME`            | `HEADER_INJECT`                                                               |
+| ---------------- | ----------------------------------- | ------------------ | ----------------------------------------------------------------------------- |
+| Base             | System, light, or dark (toggle)     | unset              | Leave empty                                                                   |
+| Sepia            | Fixed light, warm-paper palette     | `sepia`            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/sepia.css">'`            |
+| Aria             | System, light, or dark (toggle)     | `aria`             | `HEADER_INJECT='<link rel="stylesheet" href="/themes/aria.css">'`             |
+| Terminal Amber   | Fixed dark, amber accent            | `terminal-amber`   | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-amber.css">'`   |
+| Terminal Green   | Fixed dark, green accent            | `terminal-green`   | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-green.css">'`   |
+| Terminal Cyan    | Fixed dark, cyan accent             | `terminal-cyan`    | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-cyan.css">'`    |
+| Terminal Magenta | Fixed dark, magenta accent          | `terminal-magenta` | `HEADER_INJECT='<link rel="stylesheet" href="/themes/terminal-magenta.css">'` |
+| HN News          | Fixed light, full-post news feed    | `hn-news`          | `HEADER_INJECT='<link rel="stylesheet" href="/themes/hn-news.css">'`          |
+| TG Channel       | Fixed light, single-column messages | `tg-channel`       | `HEADER_INJECT='<link rel="stylesheet" href="/themes/tg-channel.css">'`       |
+| ZAE              | Fixed light, compact document sheet | `zae`              | `HEADER_INJECT='<link rel="stylesheet" href="/themes/zae.css">'`              |
+| Polar            | Fixed light, minimal 760px column   | `polar`            | `HEADER_INJECT='<link rel="stylesheet" href="/themes/polar.css">'`            |
 
 Aria uses a neutral, system-sans presentation with a warm-paper light palette, near-black dark palette, a dashed square-line grid wash, and larger media radii. Its light, dark, and system modes are selectable from the header toggle. Sepia uses a fixed light palette and system-sans typography. All four Terminal variants use the same square, fixed-dark, Fira Code–first monospace design (loaded from Google Fonts when available); only their background, surface, accent, muted, border, and visited-link palettes differ.
 
@@ -34,7 +34,9 @@ All overrides are independently implemented for BroadcastChannel. Polar is an or
 
 ## Platform configuration
 
-In `.env` files, use one of the quoted assignments in the table above. In the Cloudflare Workers, Netlify, or Vercel environment-variable dashboard, set the key to `HEADER_INJECT` and paste only the raw value, without the outer shell quotes. For example:
+On platforms that reject spaces or HTML in environment-variable values, set `THEME` to one of the space-free names above. For example, `THEME=aria` selects Aria without constructing an HTML tag. Leave `HEADER_INJECT` empty.
+
+In `.env` files, either use a quoted `HEADER_INJECT` assignment or use the shorter `THEME=aria` form. In a platform dashboard, `THEME=aria` is the simplest built-in theme configuration. A custom stylesheet still uses `HEADER_INJECT`:
 
 ```html
 <link rel="stylesheet" href="/themes/aria.css" />

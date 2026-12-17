@@ -71,6 +71,13 @@ describe('theme mode and warm-paper palette', () => {
     expect(responsive).toContain('.theme-toggle::after')
   })
 
+  it('accepts a space-free THEME override without requiring HEADER_INJECT HTML', () => {
+    expect(baseLayout).toContain('const THEME = getEnv(import.meta.env, \'THEME\')')
+    expect(baseLayout).toContain('getThemeStylesheetHref(THEME)')
+    expect(baseLayout).toContain('<link rel="stylesheet" href={themeStylesheet} />')
+    expect(baseLayout).toContain('Configure only one theme override: THEME or HEADER_INJECT.')
+  })
+
   it('recreates Telegram comments with token-derived accent when the theme changes', () => {
     expect(postEntry).toContain('window.addEventListener(\'themechange\'')
     expect(postEntry).toContain('media.addEventListener(\'change\'')

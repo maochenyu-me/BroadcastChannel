@@ -8,6 +8,7 @@ import SiteNavigation from '../components/SiteNavigation.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { getEnv, parseDelimitedItems } from '../lib/env'
 import { getPageSeo } from '../lib/seo'
+import { getThemeStylesheetHref } from '../lib/theme'
 import type { ChannelInfo, SeoMeta } from '../types'
 
 const { SITE_URL, RSS_URL, ATOM_URL, RSS_PREFIX } = Astro.locals
@@ -35,12 +36,18 @@ const searchAction = GOOGLE_SEARCH_SITE ? 'https://www.google.com/search' : `${S
 const searchQuery = Astro.url.searchParams.get('q')?.trim() || ''
 
 const HEADER_INJECT = getEnv(import.meta.env, 'HEADER_INJECT')
+const THEME = getEnv(import.meta.env, 'THEME')
 const FOOTER_INJECT = getEnv(import.meta.env, 'FOOTER_INJECT')
 const TAGS = getEnv(import.meta.env, 'TAGS')
 const LINKS = getEnv(import.meta.env, 'LINKS')
 const navs = parseDelimitedItems(getEnv(import.meta.env, 'NAVS'))
 
 const skipLinkText = 'Skip to main content'
+const themeStylesheet = getThemeStylesheetHref(THEME)
+
+if (HEADER_INJECT && themeStylesheet) {
+  throw new Error('Configure only one theme override: THEME or HEADER_INJECT.')
+}
 ---
 
 <!doctype html>
@@ -63,6 +70,7 @@ const skipLinkText = 'Skip to main content'
       }}
       {...seoParams}
     />
+    {themeStylesheet && <link rel="stylesheet" href={themeStylesheet} />}
     <Fragment set:html={HEADER_INJECT} />
   </head>
 

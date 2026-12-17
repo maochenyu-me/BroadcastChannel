@@ -131,7 +131,8 @@ BLUESKY=bsky.app
 DISCORD=https://DISCORD.com
 PODCAST=https://PODCAST.com
 
-## Trusted-admin raw HTML injection (header / footer)
+## Theme and trusted-admin raw HTML injection
+THEME=
 HEADER_INJECT=
 FOOTER_INJECT=
 
@@ -164,23 +165,23 @@ TARGET_WHITELIST=a.com,b.com
 
 ## 🎨 Themes
 
-Base is always loaded. Leave `HEADER_INJECT` empty to use Base, or load **exactly one** built-in override:
+Base is always loaded. Set at most one of `THEME` or `HEADER_INJECT`. Prefer `THEME` on platforms that reject spaces in environment-variable values:
 
-| Theme            | Path                           |
-| ---------------- | ------------------------------ |
-| Sepia            | `/themes/sepia.css`            |
-| Aria             | `/themes/aria.css`             |
-| Terminal Amber   | `/themes/terminal-amber.css`   |
-| Terminal Green   | `/themes/terminal-green.css`   |
-| Terminal Cyan    | `/themes/terminal-cyan.css`    |
-| Terminal Magenta | `/themes/terminal-magenta.css` |
-| HN News          | `/themes/hn-news.css`          |
-| TG Channel       | `/themes/tg-channel.css`       |
-| ZAE              | `/themes/zae.css`              |
-| Polar            | `/themes/polar.css`            |
+| Theme            | `THEME`            | Path                           |
+| ---------------- | ------------------ | ------------------------------ |
+| Sepia            | `sepia`            | `/themes/sepia.css`            |
+| Aria             | `aria`             | `/themes/aria.css`             |
+| Terminal Amber   | `terminal-amber`   | `/themes/terminal-amber.css`   |
+| Terminal Green   | `terminal-green`   | `/themes/terminal-green.css`   |
+| Terminal Cyan    | `terminal-cyan`    | `/themes/terminal-cyan.css`    |
+| Terminal Magenta | `terminal-magenta` | `/themes/terminal-magenta.css` |
+| HN News          | `hn-news`          | `/themes/hn-news.css`          |
+| TG Channel       | `tg-channel`       | `/themes/tg-channel.css`       |
+| ZAE              | `zae`              | `/themes/zae.css`              |
+| Polar            | `polar`            | `/themes/polar.css`            |
 
 ```env
-HEADER_INJECT='<link rel="stylesheet" href="/themes/polar.css">'
+THEME=polar
 ```
 
 HN News, TG Channel, ZAE, and Polar are fixed-light themes. Do not load `/themes/terminal-base.css` directly; there is no `/themes/terminal.css`.
