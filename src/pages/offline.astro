@@ -1,0 +1,30 @@
+---
+import '../styles/app.css'
+
+export const prerender = true
+
+const title = 'Offline'
+const message = 'You are offline. Reconnect to load the latest Telegram updates.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body class="page">
+    <main id="main-content" class="offline-page">
+      <h1>Offline</h1>
+      <p>{message}</p>
+      <a href="/">Try again</a>
+    </main>
+  </body>
+</html>

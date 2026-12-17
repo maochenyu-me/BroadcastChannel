@@ -28,6 +28,23 @@ describe('page SEO', () => {
     expect(iconLink?.href).toBe('https://preview.example/static/https://cdn-telegram.org/avatar.jpg')
     expect(iconLink?.href).not.toContain('wsrv.nl')
   })
+
+  it('links the generated PNG apple touch icon', () => {
+    const result = getPageSeo({
+      channel: {
+        title: 'Channel',
+        description: '',
+        descriptionHTML: null,
+        avatar: undefined,
+        posts: [],
+      },
+      siteUrl: '/',
+      url: new URL('https://preview.example/'),
+    })
+
+    const appleTouchIcon = result.seoParams.extend.link.find(link => link.rel === 'apple-touch-icon')
+    expect(appleTouchIcon?.href).toBe('https://preview.example/apple-touch-icon-180x180.png')
+  })
 })
 
 describe('sitemap URL helpers', () => {

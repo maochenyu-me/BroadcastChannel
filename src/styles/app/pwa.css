@@ -1,0 +1,87 @@
+@layer components {
+  .pwa-update {
+    position: fixed;
+    z-index: 60;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    display: flex;
+    max-width: min(22rem, calc(100vw - 2rem));
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--control-border, var(--border-color));
+    background: var(--background-color);
+    color: var(--text-color);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .pwa-update[hidden] {
+    display: none;
+  }
+
+  .pwa-update__message {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pwa-update__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.25rem;
+  }
+
+  .pwa-update__actions button {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--control-border, var(--border-color));
+    border-radius: 0;
+    background: var(--code-background-color);
+    color: var(--heading-color);
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .pwa-update__actions button:hover {
+    border-color: var(--heading-color);
+  }
+
+  .pwa-update__actions button:active {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 0.96;
+    }
+  }
+
+  .offline-page {
+    padding-block: 2rem;
+  }
+
+  .offline-page h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .offline-page p {
+    margin: 0 0 1rem;
+  }
+
+  @media (max-width: 37.5rem) {
+    .pwa-update {
+      right: 0.75rem;
+      bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+      left: 0.75rem;
+      max-width: none;
+    }
+
+    .pwa-update__actions button {
+      min-height: 2.5rem;
+      padding: 0.4rem 0.6rem;
+    }
+  }
+
+  @media print {
+    .pwa-update {
+      display: none !important;
+    }
+  }
+}

@@ -1,0 +1,71 @@
+---
+const updateMessage = 'A new version is available.'
+const refreshLabel = 'Refresh'
+const dismissLabel = 'Dismiss'
+---
+
+<aside
+  id="pwa-update"
+  class="pwa-update"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+  hidden
+  data-message={updateMessage}
+  data-refresh-label={refreshLabel}
+  data-dismiss-label={dismissLabel}
+>
+  <span class="pwa-update__message"></span>
+  <div class="pwa-update__actions">
+    <button class="pwa-update__refresh" type="button">Refresh</button>
+    <button class="pwa-update__dismiss" type="button" aria-label="Dismiss update">Dismiss</button>
+  </div>
+</aside>
+
+<script>
+  import { registerSW } from 'virtual:pwa-register'
+
+  const container = document.querySelector<HTMLElement>('#pwa-update')
+
+  if (container) {
+    const message = container.querySelector<HTMLElement>('.pwa-update__message')
+    const refreshButton = container.querySelector<HTMLButtonElement>('.pwa-update__refresh')
+    const dismissButton = container.querySelector<HTMLButtonElement>('.pwa-update__dismiss')
+    let updateSW: ((reloadPage?: boolean) => Promise<void>) | undefined
+
+    const show = () => {
+      if (message) {
+        message.textContent = container.dataset.message ?? ''
+      }
+      container.hidden = false
+    }
+
+    const hide = () => {
+      container.hidden = true
+    }
+
+    refreshButton?.addEventListener('click', () => {
+      hide()
+      void updateSW?.(true)
+    })
+
+    dismissButton?.addEventListener('click', hide)
+
+    updateSW = registerSW({
+      immediate: true,
+      onNeedRefresh() {
+        show()
+      },
+      onRegisteredSW(_url, registration) {
+        if (registration) {
+          setInterval(
+            () => {
+              void registration.update()
+            },
+            60 * 60 * 1000,
+          )
+        }
+      },
+    })
+  }
+</script>

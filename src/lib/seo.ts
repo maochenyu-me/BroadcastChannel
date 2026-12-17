@@ -85,7 +85,7 @@ export function getPageSeo(options: {
           },
           {
             rel: 'apple-touch-icon',
-            href: new URL('favicon.ico', absoluteSiteUrl).toString(),
+            href: new URL('apple-touch-icon-180x180.png', absoluteSiteUrl).toString(),
           },
           {
             rel: 'manifest',
